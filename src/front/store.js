@@ -12,7 +12,12 @@ export const initialStore=()=>{
         title: "Do my homework",
         background: null,
       }
-    ]
+    ],
+    user:{
+      email:"",
+      username:"",
+      id:0
+    }
   }
 }
 
@@ -32,6 +37,14 @@ export default function storeReducer(store, action = {}) {
         ...store,
         todos: store.todos.map((todo) => (todo.id === id ? { ...todo, background: color } : todo))
       };
+
+    case "set-user":
+      return {
+        ...store,
+        user:action.payload
+      }
+
+
     default:
       throw Error('Unknown action.');
   }    
